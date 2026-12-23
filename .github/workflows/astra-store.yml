@@ -30,13 +30,8 @@ jobs:
       - name: Install Android SDK platform required by upstream
         working-directory: upstream
         run: |
-          API="$(grep -RhoE 'compileSdk(Version)?[[:space:](=]+[0-9]+' app --include='*.gradle' --include='*.gradle.kts' | grep -oE '[0-9]+' | tail -n 1)"
-          if [ -z "$API" ]; then
-            echo "Could not determine compileSdk from upstream Gradle files"
-            exit 1
-          fi
           yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-${API}"
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build upstream debug variant
         working-directory: upstream
