@@ -67,11 +67,33 @@ public class MainActivity extends Activity {
         space(root, 12);
 
         LinearLayout apps = panel(root);
-        title(apps, "Другие приложения", 19, TEXT, true);
-        appAction(apps, "YouTube", "com.google.android.youtube", "https://m.youtube.com");
+        title(apps, "Google-приложения", 19, TEXT, true);
+        text(apps, "Открываются установленные приложения напрямую. Если приложения нет, Bridge попробует открыть веб-версию или страницу сервиса.", 13, MUTED);
+        title(apps, "Поиск и помощники", 15, ACCENT, true);
+        appAction(apps, "Google / Assistant", "com.google.android.googlequicksearchbox", "https://www.google.com");
+        appAction(apps, "Google Home", "com.google.android.apps.chromecast.app", "https://home.google.com");
+        title(apps, "Общение и почта", 15, ACCENT, true);
         appAction(apps, "Gmail", "com.google.android.gm", "https://mail.google.com");
-        appAction(apps, "Google Play", "com.android.vending", "https://play.google.com/store");
+        appAction(apps, "Google Meet", "com.google.android.apps.tachyon", "https://meet.google.com");
+        appAction(apps, "Google Contacts", "com.google.android.contacts", "https://contacts.google.com");
+        title(apps, "Видео и музыка", 15, ACCENT, true);
+        appAction(apps, "YouTube", "com.google.android.youtube", "https://m.youtube.com");
+        appAction(apps, "YouTube Music", "com.google.android.apps.youtube.music", "https://music.youtube.com");
+        title(apps, "Карты и фото", 15, ACCENT, true);
         appAction(apps, "Google Maps", "com.google.android.apps.maps", "https://maps.google.com");
+        appAction(apps, "Google Photos", "com.google.android.apps.photos", "https://photos.google.com");
+        title(apps, "Работа и документы", 15, ACCENT, true);
+        appAction(apps, "Google Drive", "com.google.android.apps.docs", "https://drive.google.com");
+        appAction(apps, "Google Docs", "com.google.android.apps.docs.editors.docs", "https://docs.google.com");
+        appAction(apps, "Google Sheets", "com.google.android.apps.docs.editors.sheets", "https://sheets.google.com");
+        appAction(apps, "Google Slides", "com.google.android.apps.docs.editors.slides", "https://slides.google.com");
+        appAction(apps, "Google Calendar", "com.google.android.calendar", "https://calendar.google.com");
+        appAction(apps, "Google Keep", "com.google.android.keep", "https://keep.google.com");
+        appAction(apps, "Google Translate", "com.google.android.apps.translate", "https://translate.google.com");
+        title(apps, "Браузер и платежи", 15, ACCENT, true);
+        appAction(apps, "Google Chrome", "com.android.chrome", "https://www.google.com/chrome");
+        appAction(apps, "Google Wallet", "com.google.android.apps.walletnfcrel", "https://wallet.google.com");
+        appAction(apps, "Google Play", "com.android.vending", "https://play.google.com/store");
         space(root, 12);
 
         LinearLayout tools = panel(root);
@@ -79,7 +101,7 @@ public class MainActivity extends Activity {
         action(tools, "Диагностика совместимости", "Проверка установленных компонентов", PANEL, new Runnable() {
             @Override public void run() { showDiagnostics(); }
         });
-        action(tools, "О Roman GMS Bridge", "Версия 0.3.0 · Android 6 и новее", PANEL, new Runnable() {
+        action(tools, "О Roman GMS Bridge", "Версия 0.4.0 · Android 6 и новее", PANEL, new Runnable() {
             @Override public void run() { showAbout(); }
         });
         space(root, 14);
@@ -118,17 +140,17 @@ public class MainActivity extends Activity {
 
     private void showAbout() {
         root.removeAllViews();
-        header("О приложении", "Roman GMS Bridge 0.3.0");
+        header("О приложении", "Roman GMS Bridge 0.4.0");
         action(root, "← На главную", "", PANEL, new Runnable() {
             @Override public void run() { showHome(); }
         });
         space(root, 12);
         LinearLayout card = panel(root);
         title(card, "Что умеет эта версия", 18, TEXT, true);
-        text(card, "• Быстрый запуск ChatGPT, YouTube, Gmail, Google Play и Maps.\n\n• Попытка открыть установленное Android-приложение напрямую.\n\n• Переход на веб-версию, если приложение не установлено.\n\n• Диагностика пакетов, версий, источников установки и SHA-256.", 14, MUTED);
+        text(card, "• Быстрый запуск ChatGPT и расширенного каталога Google-приложений: Assistant, Home, Gmail, Meet, YouTube, Photos, Maps, Drive, Docs, Sheets, Slides, Calendar, Keep, Translate, Chrome, Wallet и других.\n\n• Попытка открыть установленное Android-приложение напрямую.\n\n• Переход на веб-версию, если приложение не установлено.\n\n• Вход в ChatGPT выполняется в официальном приложении или на chatgpt.com — Bridge не запрашивает пароль.\n\n• Диагностика пакетов, версий, источников установки и SHA-256.", 14, MUTED);
         space(card, 12);
         title(card, "Чего она пока не умеет", 18, TEXT, true);
-        text(card, "Обычное Android-приложение не может выдавать себя за системные Google Play Services для других приложений или обходить проверки подписи и авторизации. Для этого нужны системные изменения, а не просто APK.", 14, MUTED);
+        text(card, "Эта версия пока не предоставляет Google Play Services другим приложениям. Наличие ярлыков Google не означает, что вход Google, push-уведомления или Google API заработают внутри сторонних приложений. Обычное Android-приложение не может выдавать себя за системные Google Play Services или обходить проверки подписи и авторизации.", 14, MUTED);
     }
 
     private void header(String heading, String subtitle) {
