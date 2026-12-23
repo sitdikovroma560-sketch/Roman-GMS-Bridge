@@ -6,7 +6,7 @@ on:
     branches: [ main ]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -40,12 +40,23 @@ jobs:
       - name: Build debug APK
         run: gradle --no-daemon clean assembleDebug
 
-      - name: Verify APK exists
-        run: test -s app/build/outputs/apk/debug/app-debug.apk
+      - name: Prepare direct APK
+        run: |
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk Roman-GMS-Bridge.apk
 
-      - name: Upload debug APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Roman-GMS-Bridge-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: Roman-GMS-Bridge.apk
           if-no-files-found: error
+
+      - name: Publish direct APK download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Roman GMS Bridge — latest build
+          make_latest: true
+          files: Roman-GMS-Bridge.apk
+          fail_on_unmatched_files: true
