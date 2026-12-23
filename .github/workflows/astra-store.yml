@@ -1,0 +1,65 @@
+name: Astra Store upstream baseline
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ astra-store ]
+    paths:
+      - ".github/workflows/astra-store.yml"
+      - "ASTRA_STORE.md"
+
+permissions:
+  contents: read
+
+jobs:
+  build-upstream-baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Fetch official Aurora Store source
+        run: |
+          git clone --depth 1 --branch 4.8.6 https://gitlab.com/AuroraOSS/AuroraStore.git upstream
+          cd upstream
+          chmod +x gradlew
+
+      - name: Install Android SDK platform required by upstream
+        working-directory: upstream
+        run: |
+          API="$(grep -RhoE 'compileSdk(Version)?[[:space:](=]+[0-9]+' app --include='*.gradle' --include='*.gradle.kts' | grep -oE '[0-9]+' | tail -n 1)"
+          if [ -z "$API" ]; then
+            echo "Could not determine compileSdk from upstream Gradle files"
+            exit 1
+          fi
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-${API}" "build-tools;${API}.0.0"
+
+      - name: Build upstream debug variant
+        working-directory: upstream
+        run: |
+          if ./gradlew --no-daemon tasks --all --console=plain | grep -q "assembleVanillaDebug"; then
+            ./gradlew --no-daemon assembleVanillaDebug
+          else
+            ./gradlew --no-daemon assembleDebug
+          fi
+
+      - name: Collect APK
+        run: |
+          APK="$(find upstream/app/build/outputs/apk -type f -name '*.apk' | head -n 1)"
+          test -n "$APK" && test -s "$APK"
+          mkdir -p output
+          cp "$APK" output/Astra-Store-upstream-baseline.apk
+
+      - name: Upload baseline APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Astra-Store-upstream-baseline
+          path: output/Astra-Store-upstream-baseline.apk
+          if-no-files-found: error
