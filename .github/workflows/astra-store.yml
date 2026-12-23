@@ -21,9 +21,6 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Fetch official Aurora Store source
         run: |
           git clone --depth 1 --branch 4.8.6 https://gitlab.com/AuroraOSS/AuroraStore.git upstream
@@ -39,7 +36,7 @@ jobs:
             exit 1
           fi
           yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-${API}" "build-tools;${API}.0.0"
+          sdkmanager "platform-tools" "platforms;android-${API}"
 
       - name: Build upstream debug variant
         working-directory: upstream
